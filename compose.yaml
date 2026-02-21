@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: 'postgres:latest'
+    container_name: 'neurowatch_db'
+    restart: always
+    environment:
+      - 'POSTGRES_DB=neurowatch'
+      - 'POSTGRES_PASSWORD=mypassword'
+      - 'POSTGRES_USER=neurowatch_user'
+    ports:
+      - "5432:5432"
+    volumes:
+      - neurowatch_db_data:/var/lib/postgresql/data
+    networks:
+      - neurowatch_net
+
+volumes:
+  neurowatch_db_data:
+
+networks:
+  neurowatch_net:
+
